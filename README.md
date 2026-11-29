@@ -49,27 +49,27 @@
 
 <h2 align="center"><em>Featured work</em></h2>
 
-### [Keel](https://github.com/AbyBijo/Keel)
+### <a href="https://github.com/AbyBijo/Keel"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/links/keel-dark.svg"><img src="assets/links/keel-light.svg" alt="Keel" height="24"></picture></a>
 
 An offline Android task manager for people who lead multiple teams. Track tasks, people and deadlines with on-device storage and file-based backups.
 
 `Flutter / Dart` · `Riverpod` · `Drift / SQLite`
 
-[**Download APK (ARM64)**](https://github.com/AbyBijo/Keel/releases/latest/download/app-arm64-v8a-release.apk) · [All Android builds](https://github.com/AbyBijo/Keel/releases/latest) · [Project site](https://abybijo.github.io/Keel/)
+<a href="https://github.com/AbyBijo/Keel/releases/latest/download/app-arm64-v8a-release.apk"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/links/download-apk-dark.svg"><img src="assets/links/download-apk-light.svg" alt="Download APK (ARM64)" height="20"></picture></a> · <a href="https://github.com/AbyBijo/Keel/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/links/all-builds-dark.svg"><img src="assets/links/all-builds-light.svg" alt="All Android builds" height="20"></picture></a> · <a href="https://abybijo.github.io/Keel/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/links/project-site-dark.svg"><img src="assets/links/project-site-light.svg" alt="Project site" height="20"></picture></a>
 
-### [OpenFlow](https://github.com/AbyBijo/open-flow)
+### <a href="https://github.com/AbyBijo/open-flow"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/links/openflow-dark.svg"><img src="assets/links/openflow-light.svg" alt="OpenFlow" height="24"></picture></a>
 
 Open-source Android dictation. Speak into a floating overlay and insert the transcription into the app you’re using, powered by Whisper through your own Groq API key.
 
 `Kotlin` · `Jetpack Compose` · `Groq / Whisper`
 
-### [Learning Tools](https://github.com/AbyBijo/learning-tools)
+### <a href="https://github.com/AbyBijo/learning-tools"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/links/learning-tools-dark.svg"><img src="assets/links/learning-tools-light.svg" alt="Learning Tools" height="24"></picture></a>
 
 Browser-based exam prep with a timed practice mode that keeps a PDF paper beside the clock, plus a planner for sorting subjects into chapters and topics. Study data stays in the browser.
 
 `HTML` · `CSS` · `JavaScript`
 
-[**Open Learning Tools**](https://abybijo.github.io/learning-tools/)
+<a href="https://abybijo.github.io/learning-tools/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/links/open-learning-tools-dark.svg"><img src="assets/links/open-learning-tools-light.svg" alt="Open Learning Tools" height="20"></picture></a>
 
 <h2 align="center"><em>Statistics</em></h2>
 
@@ -90,5 +90,5 @@ Browser-based exam prep with a timed practice mode that keeps a PDF paper beside
 </p>
 
 <p align="center">
-  <sub>Snapshot from Nov 28, 2026 · <a href="https://github.com/AbyBijo?tab=overview#js-contribution-activity-description">Live contribution calendar</a></sub>
+  <sub>Snapshot from Nov 28, 2026 · <a href="https://github.com/AbyBijo?tab=overview#js-contribution-activity-description"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/links/contribution-calendar-dark.svg"><img src="assets/links/contribution-calendar-light.svg" alt="Live contribution calendar" height="16"></picture></a></sub>
 </p>
