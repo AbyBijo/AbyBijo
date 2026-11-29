@@ -1,76 +1,94 @@
-# Hi, I'm Aby Bijo 👋
+<h1 align="center">
+  <img src="assets/profile-banner.jpg" alt="Aby Bijo — Android &amp; Web Developer. A silver river winds through dark mountain ridges." width="100%">
+</h1>
 
-### Building Android & web apps that people actually use.
+<p align="center">
+  <a href="https://abybijo.web.app"><img src="assets/badges/website.svg" alt="Website" width="76" height="27"></a>
+  <a href="https://www.linkedin.com/in/aby-bijo-102359282"><img src="assets/badges/linkedin.svg" alt="LinkedIn" width="84" height="27"></a>
+  <a href="https://www.instagram.com/accordsmagiquesdaby"><img src="assets/badges/instagram.svg" alt="Instagram" width="92" height="27"></a>
+  <a href="mailto:abybijo1978@gmail.com"><img src="assets/badges/email.svg" alt="Email" width="60" height="27"></a>
+  <a href="https://www.buymeacoffee.com/AbyBijo"><img src="assets/badges/coffee.svg" alt="Buy Me a Coffee" width="140" height="27"></a>
+</p>
 
-Computer Applications student at Mar Augustinos College, Ramapuram — based in Kottayam, Kerala. I like turning ideas into working, practical software: clean interfaces, offline-first where it matters, and AI used with a purpose.
+<h2 align="center"><em>About me</em></h2>
 
-- 🎓 Computer Applications student — Mar Augustinos College, Ramapuram
-- 💻 Android & Web Developer
-- 🤖 AI enthusiast — exploring how AI can make learning stick
-- 📍 Kottayam, Kerala, India
+<table width="100%">
+  <tr>
+    <td width="70%" valign="middle">
+      <p>I’m <strong>Aby Bijo</strong>, an Android and web developer. I build tools for organising work, turning speech into text, and preparing for exams.</p>
+      <p>I develop on <strong>Android, Linux and Windows</strong>. My projects range from offline mobile apps to browser tools that keep your work on your device.</p>
+    </td>
+    <td width="30%" align="center" valign="middle">
+      <img src="assets/penguin.jpg" alt="A black-and-white penguin on an ice ledge against a dark polar sky." width="220">
+    </td>
+  </tr>
+</table>
 
----
+<h2 align="center"><em>Technologies</em></h2>
 
-## 🚀 Featured Projects
+<p align="center">
+  <img src="assets/badges/kotlin.svg" alt="Kotlin" width="68" height="27">
+  <img src="assets/badges/compose.svg" alt="Jetpack Compose" width="140" height="27">
+  <img src="assets/badges/flutter.svg" alt="Flutter" width="76" height="27">
+  <img src="assets/badges/dart.svg" alt="Dart" width="52" height="27">
+  <img src="assets/badges/java.svg" alt="Java" width="52" height="27">
+  <img src="assets/badges/c.svg" alt="C" width="28" height="27">
+  <img src="assets/badges/cpp.svg" alt="C++" width="44" height="27">
+  <img src="assets/badges/python.svg" alt="Python" width="68" height="27">
+  <img src="assets/badges/js.svg" alt="JavaScript" width="100" height="27">
+  <img src="assets/badges/vue.svg" alt="Vue" width="44" height="27">
+  <img src="assets/badges/node.svg" alt="Node.js" width="76" height="27">
+  <img src="assets/badges/npm.svg" alt="npm" width="44" height="27">
+  <img src="assets/badges/html.svg" alt="HTML" width="52" height="27">
+  <img src="assets/badges/css.svg" alt="CSS" width="44" height="27">
+  <img src="assets/badges/git.svg" alt="Git" width="44" height="27">
+  <img src="assets/badges/gradle.svg" alt="Gradle" width="68" height="27">
+  <img src="assets/badges/github-actions.svg" alt="GitHub Actions" width="132" height="27">
+  <img src="assets/badges/sqlite.svg" alt="SQLite" width="68" height="27">
+</p>
 
-### [Lumora](https://github.com/AbyBijo/lumora)
-AI-powered learning workspace for converting information into durable understanding. Bring your own model, grounded in your sources.
-`TypeScript`
+<h2 align="center"><em>Featured work</em></h2>
 
-### [Project-Mayhem](https://github.com/AbyBijo/Project-Mayhem)
-Offline-first Android Markdown editor for creating stylized, borderless A4 PDFs with live preview, images, watermarks, password protection, negative mode, and one-time folder setup — no internet or broad storage permission needed.
-`Android` · `Java` · `Markdown` · `PDF`
+### [Keel](https://github.com/AbyBijo/Keel)
 
-### [Agent-zero](https://github.com/AbyBijo/Agent-zero)
-An application for all Opsec enthusiasts.
-`Kotlin`
+An offline Android task manager for people who lead multiple teams. Track tasks, people and deadlines with on-device storage and file-based backups.
 
-> 🚧 More works are under construction — new projects coming soon.
+`Flutter / Dart` · `Riverpod` · `Drift / SQLite`
 
----
+[**Download APK (ARM64)**](https://github.com/AbyBijo/Keel/releases/latest/download/app-arm64-v8a-release.apk) · [All Android builds](https://github.com/AbyBijo/Keel/releases/latest) · [Project site](https://abybijo.github.io/Keel/)
 
-## 🛠️ Tech Stack
+### [OpenFlow](https://github.com/AbyBijo/open-flow)
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
-![Java](https://img.shields.io/badge/Java-007396?style=flat&logo=openjdk&logoColor=white)
-![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=flat&logo=kotlin&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-025E8C?style=flat)
-![Android](https://img.shields.io/badge/Android-3DDC84?style=flat&logo=android&logoColor=black)
-![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=flat&logo=firebase&logoColor=black)
-![Git](https://img.shields.io/badge/Git-F05032?style=flat&logo=git&logoColor=white)
+Open-source Android dictation. Speak into a floating overlay and insert the transcription into the app you’re using, powered by Whisper through your own Groq API key.
 
----
+`Kotlin` · `Jetpack Compose` · `Groq / Whisper`
 
-## 📊 GitHub Stats
+### [Learning Tools](https://github.com/AbyBijo/learning-tools)
 
-![Aby Bijo's GitHub stats](https://github-readme-stats.vercel.app/api?username=AbyBijo&show_icons=true&theme=default&hide_border=true)
-![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=AbyBijo&layout=compact&theme=default&hide_border=true)
-![GitHub Streak](https://github-readme-streak-stats.herokuapp.com/?user=AbyBijo&theme=default&hide_border=true)
+Browser-based exam prep with a timed practice mode that keeps a PDF paper beside the clock, plus a planner for sorting subjects into chapters and topics. Study data stays in the browser.
 
----
+`HTML` · `CSS` · `JavaScript`
 
-## 🤝 Open To
+[**Open Learning Tools**](https://abybijo.github.io/learning-tools/)
 
-- 💼 Internships
-- 🤝 Collaborations
-- 💻 Freelance projects
+<h2 align="center"><em>Statistics</em></h2>
 
-If you're building something interesting, I'd love to hear about it.
+<p align="center">
+  <picture>
+    <source media="(max-width: 580px)" srcset="assets/github-stats-mobile.svg">
+    <img src="assets/github-stats.svg" alt="9 public repositories, 4 repository stars, 3 followers, 2 following, 28 active days of the last 35, 757 contributions in the past year, 15 day current streak, and 15 day longest streak in the past year." width="100%">
+  </picture>
+</p>
 
----
+<p align="center">
+  <a href="https://github.com/AbyBijo?tab=overview#js-contribution-activity-description">
+    <picture>
+      <source media="(max-width: 580px)" srcset="assets/contributions-mobile.svg">
+      <img src="assets/contributions.svg" alt="Daily contributions from Oct 25 to Nov 28, 2026. 636 contributions across 28 active days. Peak of 156 on Nov 20." width="100%">
+    </picture>
+  </a>
+</p>
 
-## 📫 Connect
-
-[![Website](https://img.shields.io/badge/Website-abybijo.web.app-000000?style=flat&logo=google-chrome&logoColor=white)](https://abybijo.web.app)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Aby_Bijo-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/aby-bijo-102359282)
-[![Instagram](https://img.shields.io/badge/Instagram-accordsmagiquesdaby-E4405F?style=flat&logo=instagram&logoColor=white)](https://www.instagram.com/accordsmagiquesdaby)
-[![Email](https://img.shields.io/badge/Email-abybijo1978@gmail.com-D14836?style=flat&logo=gmail&logoColor=white)](mailto:abybijo1978@gmail.com)
-[![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-AbyBijo-FFDD00?style=flat&logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/AbyBijo)
-
----
-
-Thanks for stopping by — feel free to explore my projects and say hi! 👋
+<p align="center">
+  <sub>Snapshot from Nov 28, 2026 · <a href="https://github.com/AbyBijo?tab=overview#js-contribution-activity-description">Live contribution calendar</a></sub>
+</p>
