@@ -49,21 +49,21 @@
 
 <h2 align="center"><em>Featured work</em></h2>
 
-### [Thoughts](https://github.com/AbyBijo/Thoughts)
+### <a href="https://github.com/AbyBijo/Thoughts"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/links/thoughts-dark.svg"><img src="assets/links/thoughts-light.svg" alt="Thoughts" height="24"></picture></a>
 
 A private, on-device notebook for the thought you almost lost. No account, no cloud, no internet permission — catch it, find it again, keep it only yours.
 
 `Flutter / Dart` · `Offline-first` · `Encrypted backup`
 
-[Download APK (ARM64)](https://github.com/AbyBijo/Thoughts/releases/download/v2.6.0/Thoughts-arm64-v8a.apk) · [All Android builds](https://github.com/AbyBijo/Thoughts/releases/latest) · [Project site](https://abybijo.github.io/Thoughts/)
+<a href="https://github.com/AbyBijo/Thoughts/releases/download/v2.6.0/Thoughts-arm64-v8a.apk"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/links/download-apk-dark.svg"><img src="assets/links/download-apk-light.svg" alt="Download APK (ARM64)" height="20"></picture></a> · <a href="https://github.com/AbyBijo/Thoughts/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/links/all-builds-dark.svg"><img src="assets/links/all-builds-light.svg" alt="All Android builds" height="20"></picture></a> · <a href="https://abybijo.github.io/Thoughts/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/links/project-site-dark.svg"><img src="assets/links/project-site-light.svg" alt="Project site" height="20"></picture></a>
 
-### [Folio](https://github.com/AbyBijo/Folio)
+### <a href="https://github.com/AbyBijo/Folio"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/links/folio-dark.svg"><img src="assets/links/folio-light.svg" alt="Folio" height="24"></picture></a>
 
 A Flutter PDF Studio for Android — read, edit and export PDFs on-device, with Malayalam support and searchable PDF export.
 
 `Flutter / Dart` · `PDF` · `Malayalam`
 
-[All Android builds](https://github.com/AbyBijo/Folio/releases/latest) · [Project site](https://abybijo.github.io/Folio/)
+<a href="https://github.com/AbyBijo/Folio/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/links/all-builds-dark.svg"><img src="assets/links/all-builds-light.svg" alt="All Android builds" height="20"></picture></a> · <a href="https://abybijo.github.io/Folio/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/links/project-site-dark.svg"><img src="assets/links/project-site-light.svg" alt="Project site" height="20"></picture></a>
 
 ### <a href="https://github.com/AbyBijo/Keel"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/links/keel-dark.svg"><img src="assets/links/keel-light.svg" alt="Keel" height="24"></picture></a>
 
