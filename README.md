@@ -49,6 +49,22 @@
 
 <h2 align="center"><em>Featured work</em></h2>
 
+### [Thoughts](https://github.com/AbyBijo/Thoughts)
+
+A private, on-device notebook for the thought you almost lost. No account, no cloud, no internet permission — catch it, find it again, keep it only yours.
+
+`Flutter / Dart` · `Offline-first` · `Encrypted backup`
+
+[Download APK (ARM64)](https://github.com/AbyBijo/Thoughts/releases/download/v2.6.0/Thoughts-arm64-v8a.apk) · [All Android builds](https://github.com/AbyBijo/Thoughts/releases/latest) · [Project site](https://abybijo.github.io/Thoughts/)
+
+### [Folio](https://github.com/AbyBijo/Folio)
+
+A Flutter PDF Studio for Android — read, edit and export PDFs on-device, with Malayalam support and searchable PDF export.
+
+`Flutter / Dart` · `PDF` · `Malayalam`
+
+[All Android builds](https://github.com/AbyBijo/Folio/releases/latest) · [Project site](https://abybijo.github.io/Folio/)
+
 ### <a href="https://github.com/AbyBijo/Keel"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/links/keel-dark.svg"><img src="assets/links/keel-light.svg" alt="Keel" height="24"></picture></a>
 
 An offline Android task manager for people who lead multiple teams. Track tasks, people and deadlines with on-device storage and file-based backups.
