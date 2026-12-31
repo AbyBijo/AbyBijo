@@ -25,31 +25,36 @@ def get(url, raw=False):
     data = urllib.request.urlopen(req, timeout=30).read()
     return data if raw else json.loads(data)
 
-ANIM = ('<style>'
- # same animation system as the reference accounts: 12-14s loop,
- # pop in with overshoot, hold, vanish, replay. ease-out, backwards fill.
- '.pop{animation:kpop 12s ease-out infinite backwards;transform-box:fill-box;transform-origin:center}'
- '@keyframes kpop{0%{opacity:0;transform:scale(.2)}2.25%{opacity:1;transform:scale(1.18)}3.75%{opacity:1;transform:scale(1)}85.83%{opacity:1;transform:scale(1)}88.75%{opacity:0;transform:scale(.2)}100%{opacity:0;transform:scale(.2)}}'
- '.pop14{animation:kpop14 14s ease-out infinite backwards;transform-box:fill-box;transform-origin:center}'
- '@keyframes kpop14{0%{opacity:0;transform:scale(.2)}1.93%{opacity:1;transform:scale(1.18)}3.21%{opacity:1;transform:scale(1)}87.86%{opacity:1;transform:scale(1)}90.36%{opacity:0;transform:scale(.2)}100%{opacity:0;transform:scale(.2)}}'
- '.fade{animation:kfade 12s ease-out infinite backwards}'
- '@keyframes kfade{0%{opacity:0;transform:translateY(6px)}3.75%{opacity:1;transform:translateY(0)}85.83%{opacity:1;transform:translateY(0)}88.75%{opacity:0;transform:translateY(6px)}100%{opacity:0;transform:translateY(6px)}}'
- '.drop{animation:kdrop 12s ease-out infinite backwards;transform-box:fill-box;transform-origin:center}'
- '@keyframes kdrop{0%{opacity:0;transform:translateY(-70px)}2.5%{opacity:1;transform:translateY(4px)}4.17%{opacity:1;transform:translateY(0)}85.83%{opacity:1;transform:translateY(0)}88.75%{opacity:0;transform:translateY(-70px)}100%{opacity:0;transform:translateY(-70px)}}'
- '.flip{animation:kflip 12s ease-out infinite backwards;transform-box:fill-box;transform-origin:center}'
- '@keyframes kflip{0%{opacity:0;transform:scaleX(0)}3%{opacity:1;transform:scaleX(-.35)}5%{opacity:1;transform:scaleX(1)}85.83%{opacity:1;transform:scaleX(1)}88.75%{opacity:0;transform:scaleX(0)}100%{opacity:0;transform:scaleX(0)}}'
- '.line{stroke-dasharray:180;animation:kline 13s linear infinite backwards}'
- '@keyframes kline{0%{stroke-dashoffset:180}16.15%{stroke-dashoffset:0}86.92%{stroke-dashoffset:0}89.62%{stroke-dashoffset:180}100%{stroke-dashoffset:180}}'
- '.spark{animation:kspark 14s ease-out infinite backwards;transform-box:fill-box;transform-origin:center}'
- '@keyframes kspark{0%{opacity:0;transform:scale(.2)}1.43%{opacity:1;transform:scale(1)}87.86%{opacity:1;transform:scale(1)}90.36%{opacity:0;transform:scale(.2)}100%{opacity:0;transform:scale(.2)}}'
- '.march{animation:march 1.2s ease-in-out infinite}'
- '@keyframes march{0%,100%{opacity:.35}50%{opacity:1}}'
- '@media (prefers-reduced-motion:reduce){*{animation:none!important}}'
- '</style>')
+def anim(dur, extra=""):
+    # GitSkins Red Squares animation system, copied intact (blue only):
+    # every section loops: reveal in ~0.45s with overshoot, hold,
+    # vanish near the end, replay. Durations per section: hero/streak 14s,
+    # about 13s, stack/stats/title/push 12s, repo 11s, link 9s.
+    def p(t): return f"{100*t/dur:.2f}%"
+    hold, out = dur - 1.7, dur - 1.35
+    css = (
+     f'.pop{{animation:kpop {dur}s ease-out infinite backwards;transform-box:fill-box;transform-origin:center}}'
+     f'@keyframes kpop{{0%{{opacity:0;transform:scale(.2)}}{p(0.27)}{{opacity:1;transform:scale(1.18)}}{p(0.45)}{{opacity:1;transform:scale(1)}}{p(hold)}{{opacity:1;transform:scale(1)}}{p(out)}{{opacity:0;transform:scale(.2)}}100%{{opacity:0;transform:scale(.2)}}}}'
+     f'.fade{{animation:kfade {dur}s ease-out infinite backwards}}'
+     f'@keyframes kfade{{0%{{opacity:0;transform:translateY(6px)}}{p(0.45)}{{opacity:1;transform:translateY(0)}}{p(hold)}{{opacity:1;transform:translateY(0)}}{p(out)}{{opacity:0;transform:translateY(6px)}}100%{{opacity:0;transform:translateY(6px)}}}}'
+     f'.drop{{animation:kdrop {dur}s ease-out infinite backwards;transform-box:fill-box;transform-origin:center}}'
+     f'@keyframes kdrop{{0%{{opacity:0;transform:translateY(-70px)}}{p(0.3)}{{opacity:1;transform:translateY(4px)}}{p(0.5)}{{opacity:1;transform:translateY(0)}}{p(hold)}{{opacity:1;transform:translateY(0)}}{p(out)}{{opacity:0;transform:translateY(-70px)}}100%{{opacity:0;transform:translateY(-70px)}}}}'
+     f'.flip{{animation:kflip {dur}s ease-out infinite backwards;transform-box:fill-box;transform-origin:center}}'
+     f'@keyframes kflip{{0%{{opacity:0;transform:scaleX(0)}}{p(0.36)}{{opacity:1;transform:scaleX(-.35)}}{p(0.6)}{{opacity:1;transform:scaleX(1)}}{p(hold)}{{opacity:1;transform:scaleX(1)}}{p(out)}{{opacity:0;transform:scaleX(0)}}100%{{opacity:0;transform:scaleX(0)}}}}'
+     f'.line{{stroke-dasharray:180;animation:kline {dur}s linear infinite backwards}}'
+     f'@keyframes kline{{0%{{stroke-dashoffset:180}}{p(2.1)}{{stroke-dashoffset:0}}{p(hold)}{{stroke-dashoffset:0}}{p(out)}{{stroke-dashoffset:180}}100%{{stroke-dashoffset:180}}}}'
+     f'.spark{{animation:kspark {dur}s ease-out infinite backwards;transform-box:fill-box;transform-origin:center}}'
+     f'@keyframes kspark{{0%{{opacity:0;transform:scale(.2)}}{p(0.2)}{{opacity:1;transform:scale(1)}}{p(hold)}{{opacity:1;transform:scale(1)}}{p(out)}{{opacity:0;transform:scale(.2)}}100%{{opacity:0;transform:scale(.2)}}}}'
+     f'.beat{{animation:kbeat {dur}s ease-out infinite backwards}}'
+     '@keyframes kbeat{0%{opacity:1}9.09%{opacity:.25}18.18%{opacity:1}27.27%{opacity:.25}36.36%{opacity:1}45.45%{opacity:.25}54.55%{opacity:1}63.64%{opacity:.25}72.73%{opacity:1}81.82%{opacity:.25}90.91%{opacity:1}100%{opacity:.25}}'
+     f'.face{{animation:kface {dur}s ease-out infinite backwards}}'
+     f'@keyframes kface{{0%{{opacity:0}}{p(0.25)}{{opacity:1}}{p(hold)}{{opacity:1}}{p(out)}{{opacity:0}}100%{{opacity:0}}}}'
+     '@media (prefers-reduced-motion:reduce){*{animation:none!important}}')
+    return f"<style>{css}{extra}</style>"
 
-def svg(w, h, body):
+def svg(w, h, body, dur=12, extra=""):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
-            f'viewBox="0 0 {w} {h}" font-family="{MONO}">{ANIM}'
+            f'viewBox="0 0 {w} {h}" font-family="{MONO}">{anim(dur, extra)}'
             f'<rect width="{w}" height="{h}" rx="12" fill="{PANEL}" stroke="{BORDER}"/>'
             f'{body}</svg>')
 
@@ -131,11 +136,12 @@ def pixel_text(text, x, y, cell=13, gap=4):
             for c, bit in enumerate(row):
                 if bit == '1':
                     shade = BLUES[2 + ((r + c) % 3)]
-                    out.append(f'<rect class="pop14" style="animation-delay:{0.3+(r+c)*0.04:.2f}s" x="{cx+c*(cell+gap)}" y="{y+r*(cell+gap)}" width="{cell}" height="{cell}" rx="2" fill="{shade}"/>')
+                    out.append(f'<rect class="spark" style="animation-delay:{0.18+(r+c)*0.02:.2f}s" x="{cx+c*(cell+gap)}" y="{y+r*(cell+gap)}" width="{cell}" height="{cell}" rx="2" fill="{shade}"/>')
         cx += 5 * (cell + gap) + 14
     return "".join(out), cx - x
 
 mosaic = ""
+rows = [""] * 34
 try:
     from PIL import Image
     import io
@@ -149,10 +155,17 @@ try:
             if v < 0.06:
                 continue
             shade = BLUES[min(4, int(v * 5))]
-            mosaic += (f'<rect class="pop14" style="animation-delay:{(r+c)*0.02:.2f}s" x="{36+c*(cell+1)}" y="{26+r*(cell+1)}" width="{cell}" '
-                       f'height="{cell}" rx="1.5" fill="{shade}"/>')
+            rows[r] += (f'<rect x="{36+c*(cell+1)}" y="{26+r*(cell+1)}" width="{cell}" '
+                        f'height="{cell}" rx="1.5" fill="{shade}"/>')
+    gone_css = ""
+    for r in range(34):
+        a, b = 1.5 + r * 0.074, 1.75 + r * 0.074
+        gone_css += (f'.gone{r}{{animation:kgone{r} 14s ease-out infinite backwards}}'
+                     f'@keyframes kgone{r}{{0%{{opacity:1}}{100*a/14:.2f}%{{opacity:1}}{100*b/14:.2f}%{{opacity:0}}87.86%{{opacity:0}}90.36%{{opacity:1}}100%{{opacity:1}}}}')
+        mosaic += f'<g class="face gone{r}" style="animation-delay:{r*0.02:.2f}s">{rows[r]}</g>'
 except Exception as e:
     print("mosaic skipped:", e)
+    gone_css = chr(34)*0
 
 n1,_ = pixel_text("ABY", 330, 28, cell=11, gap=3)
 n2,_ = pixel_text("BIJO", 330, 132, cell=11, gap=3)
@@ -162,10 +175,10 @@ bio_lines = ["Android & web developer — offline-first apps",
              "BCA student, Mar Augustinos College."]
 body = mosaic + name_svg
 for i, line in enumerate(bio_lines):
-    body += f'<text x="332" y="{252+i*24}" font-size="15" fill="{MUT}">{escape(line)}</text>'
+    body += f'<text class="fade" style="animation-delay:{0.3+i*0.12:.2f}s" x="332" y="{252+i*24}" font-size="15" fill="{MUT}">{escape(line)}</text>'
 body += (f'<rect x="332" y="314" width="10" height="10" rx="2" fill="{ACC}"/>'
          f'<text x="350" y="323" font-size="14" fill="{DIM}">Kottayam, Kerala · github.com/{USER}</text>')
-save("hero.svg", svg(860, 342, body))
+save("hero.svg", svg(860, 342, body, dur=14, extra=gone_css))
 
 # ---------- about: git log ----------
 recent = [r for r in repos if not r["fork"]][:3]
@@ -184,7 +197,7 @@ for i, (when, msg, tag) in enumerate(rows):
     body += f'<text class="fade" style="animation-delay:{0.1+i*0.18:.2f}s" x="64" y="{y}" font-size="14.5" fill="{TXT}">{escape(msg)}</text>'
     body += f'<text x="832" y="{y}" font-size="12.5" fill="{DIM}" text-anchor="end">{escape(tag)}</text>'
     y += 36
-save("about.svg", svg(860, y + 8, body))
+save("about.svg", svg(860, y + 8, body, dur=13))
 
 # ---------- whoami ----------
 facts = [
@@ -284,8 +297,8 @@ for d, level, n in days:
     col = (d - start).days // 7
     row = (d.weekday() + 1) % 7
     fill = "#101c30" if level == 0 else BLUES[min(4, level)]
-    cls = 'pop14'
-    body += (f'<rect class="{cls}" style="animation-delay:{col*0.02:.2f}s" x="{gx+col*(cell+gap)}" y="{76+row*(cell+gap)}" width="{cell}" '
+    cls = 'pop' if level > 0 else ''
+    body += (f'<rect class="{cls}" style="animation-delay:{0.4+col*0.02:.2f}s" x="{gx+col*(cell+gap)}" y="{76+row*(cell+gap)}" width="{cell}" '
              f'height="{cell}" rx="2.5" fill="{fill}"/>')
 for i, lab in enumerate(["Mon", "", "Wed", "", "Fri", "", ""]):
     if lab:
@@ -300,7 +313,7 @@ sy = 76 + 7 * (cell + gap) + 26
 body += (f'<text x="28" y="{sy}" font-size="15" fill="{TXT}"><tspan font-weight="bold" fill="{ACC}">{total_contrib}</tspan> contributions in the last year</text>'
          f'<text x="380" y="{sy}" font-size="15" fill="{TXT}"><tspan font-weight="bold" fill="{ACC}">{cur} days</tspan> current streak · {fmt(cur_start)} – {fmt(today)}</text>'
          f'<text x="28" y="{sy+28}" font-size="15" fill="{TXT}"><tspan font-weight="bold" fill="{ACC}">{longest} days</tspan> longest streak · {fmt(longest_start)} – {fmt(longest_end)}</text>')
-save("streak.svg", svg(860, sy + 48, body))
+save("streak.svg", svg(860, sy + 48, body, dur=14))
 
 # ---------- projects ----------
 PROJECTS = [
@@ -325,14 +338,14 @@ for i, (name, desc, tech) in enumerate(PROJECTS):
             line = (line + " " + w).strip()
     if line:
         lines.append(line)
-    b = (f'<rect x="24" y="22" width="12" height="12" rx="2" fill="{ACC}"/>'
-         f'<text x="46" y="34" font-size="17" font-weight="bold" fill="{ACC}">{name}</text>'
-         f'<text x="400" y="34" font-size="12.5" fill="{DIM}" text-anchor="end">Public{"  ★ " + str(st) if st else ""}</text>')
+    b = (f'<rect class="pop" x="24" y="22" width="12" height="12" rx="2" fill="{ACC}"/>'
+         f'<text class="fade" style="animation-delay:.08s" x="46" y="34" font-size="17" font-weight="bold" fill="{ACC}">{name}</text>'
+         f'<text class="fade" style="animation-delay:.16s" x="400" y="34" font-size="12.5" fill="{DIM}" text-anchor="end">Public{"  ★ " + str(st) if st else ""}</text>')
     for j, ln in enumerate(lines[:3]):
-        b += f'<text x="24" y="{64+j*21}" font-size="13.5" fill="{MUT}">{escape(ln)}</text>'
-    b += (f'<circle cx="30" cy="140" r="5" fill="{BLUES[3]}"/>'
-          f'<text x="43" y="145" font-size="13" fill="{DIM}">{tech}</text>')
-    save(f"project-{name}.svg", svg(424, 162, b))
+        b += f'<text class="fade" style="animation-delay:{0.2+j*0.1:.2f}s" x="24" y="{64+j*21}" font-size="13.5" fill="{MUT}">{escape(ln)}</text>'
+    b += (f'<circle class="beat" cx="30" cy="140" r="5" fill="{BLUES[3]}"/>'
+          f'<text class="fade" style="animation-delay:.5s" x="43" y="145" font-size="13" fill="{DIM}">{tech}</text>')
+    save(f"project-{name}.svg", svg(424, 162, b, dur=11))
 
 # ---------- journey ----------
 journey = [
@@ -344,9 +357,9 @@ journey = [
 body = head("journey", "git log --oneline --reverse")
 y = 86
 for when, what in journey:
-    body += (f'<circle cx="42" cy="{y-5}" r="6" fill="none" stroke="{ACC}" stroke-width="2"/>'
-             f'<text x="64" y="{y}" font-size="14" fill="{ACC}">{when}</text>'
-             f'<text x="170" y="{y}" font-size="14" fill="{TXT}">{escape(what)}</text>')
+    body += (f'<circle class="pop" style="animation-delay:{journey.index((when,what))*0.18:.2f}s" cx="42" cy="{y-5}" r="6" fill="none" stroke="{ACC}" stroke-width="2"/>'
+             f'<text class="fade" style="animation-delay:{0.1+journey.index((when,what))*0.18:.2f}s" x="64" y="{y}" font-size="14" fill="{ACC}">{when}</text>'
+             f'<text class="fade" style="animation-delay:{0.16+journey.index((when,what))*0.18:.2f}s" x="170" y="{y}" font-size="14" fill="{TXT}">{escape(what)}</text>')
     y += 36
 save("journey.svg", svg(860, y + 8, body))
 
@@ -355,15 +368,15 @@ save("journey.svg", svg(860, y + 8, body))
 for name, label in [("link-website", "Website"), ("link-linkedin", "LinkedIn"),
                     ("link-instagram", "Instagram"), ("link-coffee", "Buy Me a Coffee")]:
     w = 206
-    b = (f'<rect x="18" y="25" width="12" height="12" rx="2" fill="{ACC}"/>'
-         f'<text x="{w//2+8}" y="38" font-size="15" fill="{TXT}" text-anchor="middle">{label}</text>')
-    save(f"{name}.svg", svg(w, 62, b))
+    b = (f'<rect class="pop" x="18" y="25" width="12" height="12" rx="2" fill="{ACC}"/>'
+         f'<text class="fade" style="animation-delay:.1s" x="{w//2+8}" y="38" font-size="15" fill="{TXT}" text-anchor="middle">{label}</text>')
+    save(f"{name}.svg", svg(w, 62, b, dur=9))
 
-body = (f'<text x="28" y="44" font-size="16" fill="{TXT}"><tspan fill="{ACC}">$</tspan> git push origin main</text>'
-        f'<text x="28" y="72" font-size="13.5" fill="{DIM}">Writing objects: 100% ({total_contrib}/{total_contrib}), done.</text>')
+body = (f'<text class="fade" x="28" y="44" font-size="16" fill="{TXT}"><tspan fill="{ACC}">$</tspan> git push origin main</text>'
+        f'<text class="fade" style="animation-delay:.2s" x="28" y="72" font-size="13.5" fill="{DIM}">Writing objects: 100% ({total_contrib}/{total_contrib}), done.</text>')
 for i in range(38):
-    body += f'<rect class="march" style="animation-delay:{i*0.06:.2f}s" x="{28+i*15}" y="88" width="11" height="11" rx="2" fill="{BLUES[1 + (i % 4)]}"/>'
-body += f'<text x="832" y="98" font-size="13.5" fill="{ACC}" text-anchor="end">Everything up-to-date</text>'
+    body += f'<rect class="pop" style="animation-delay:{0.3+i*0.04:.2f}s" x="{28+i*15}" y="88" width="11" height="11" rx="2" fill="{BLUES[1 + (i % 4)]}"/>'
+body += f'<text class="fade" style="animation-delay:1.9s" x="832" y="98" font-size="13.5" fill="{ACC}" text-anchor="end">Everything up-to-date</text>'
 save("push.svg", svg(860, 122, body))
 
 print(f"data: commits={commits} prs={prs} issues={issues} stars={stars} "
