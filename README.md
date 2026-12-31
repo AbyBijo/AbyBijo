@@ -50,10 +50,6 @@
 </p>
 
 <p align="center">
-  <img src="assets/blue/beyond.svg" width="100%" alt="Beyond the code — faith, Wing Chun, my own path">
-</p>
-
-<p align="center">
   <a href="https://abybijo.web.app"><img src="assets/blue/link-website.svg" width="24%" alt="Website"></a>
   <a href="https://www.linkedin.com/in/aby-bijo-102359282"><img src="assets/blue/link-linkedin.svg" width="24%" alt="LinkedIn"></a>
   <a href="https://www.instagram.com/aby_bijo"><img src="assets/blue/link-instagram.svg" width="24%" alt="Instagram"></a>

@@ -25,9 +25,21 @@ def get(url, raw=False):
     data = urllib.request.urlopen(req, timeout=30).read()
     return data if raw else json.loads(data)
 
+ANIM = ('<style>'
+ '.pop{opacity:0;animation:pop .5s ease forwards}'
+ '@keyframes pop{0%{opacity:0;transform:scale(.3)}70%{opacity:1;transform:scale(1.15)}100%{opacity:1;transform:scale(1)}}'
+ '.fade{opacity:0;animation:fade .8s ease forwards}'
+ '@keyframes fade{to{opacity:1}}'
+ '.pulse{animation:pulse 2.4s ease-in-out infinite}'
+ '@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}'
+ '.march{animation:march 1.2s ease-in-out infinite}'
+ '@keyframes march{0%,100%{opacity:.35}50%{opacity:1}}'
+ 'rect,circle,text{transform-box:fill-box;transform-origin:center}'
+ '</style>')
+
 def svg(w, h, body):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
-            f'viewBox="0 0 {w} {h}" font-family="{MONO}">'
+            f'viewBox="0 0 {w} {h}" font-family="{MONO}">{ANIM}'
             f'<rect width="{w}" height="{h}" rx="12" fill="{PANEL}" stroke="{BORDER}"/>'
             f'{body}</svg>')
 
@@ -109,7 +121,7 @@ def pixel_text(text, x, y, cell=13, gap=4):
             for c, bit in enumerate(row):
                 if bit == '1':
                     shade = BLUES[2 + ((r + c) % 3)]
-                    out.append(f'<rect x="{cx+c*(cell+gap)}" y="{y+r*(cell+gap)}" width="{cell}" height="{cell}" rx="2" fill="{shade}"/>')
+                    out.append(f'<rect class="pop" style="animation-delay:{0.3+(r+c)*0.05:.2f}s" x="{cx+c*(cell+gap)}" y="{y+r*(cell+gap)}" width="{cell}" height="{cell}" rx="2" fill="{shade}"/>')
         cx += 5 * (cell + gap) + 14
     return "".join(out), cx - x
 
@@ -127,7 +139,7 @@ try:
             if v < 0.06:
                 continue
             shade = BLUES[min(4, int(v * 5))]
-            mosaic += (f'<rect x="{36+c*(cell+1)}" y="{26+r*(cell+1)}" width="{cell}" '
+            mosaic += (f'<rect class="pop" style="animation-delay:{(r+c)*0.018:.2f}s" x="{36+c*(cell+1)}" y="{26+r*(cell+1)}" width="{cell}" '
                        f'height="{cell}" rx="1.5" fill="{shade}"/>')
 except Exception as e:
     print("mosaic skipped:", e)
@@ -209,7 +221,7 @@ for s in stack:
     w = 46 + len(s) * 10.5
     if x + w > 832:
         x, y = 28, y + 56
-    body += (f'<rect x="{x}" y="{y}" width="{w}" height="42" rx="9" fill="#0d1a30" stroke="{BORDER}"/>'
+    body += (f'<rect class="fade" style="animation-delay:{stack.index(s)*0.07:.2f}s" x="{x}" y="{y}" width="{w}" height="42" rx="9" fill="#0d1a30" stroke="{BORDER}"/>'
              f'<rect x="{x+14}" y="{y+16}" width="10" height="10" rx="2" fill="{ACC}"/>'
              f'<text x="{x+34}" y="{y+27}" font-size="14.5" fill="{TXT}">{s}</text>')
     x += w + 12
@@ -227,7 +239,7 @@ for i, (v, label) in enumerate(stats):
     h = 14 + 118 * (math.log10(v + 1) / math.log10(maxv + 1))
     blocks = int(h // 13)
     for b in range(blocks):
-        body += (f'<rect x="{bx}" y="{212-(b+1)*13}" width="44" height="10" rx="2" '
+        body += (f'<rect class="pop" style="animation-delay:{i*0.12+b*0.05:.2f}s" x="{bx}" y="{212-(b+1)*13}" width="44" height="10" rx="2" '
                  f'fill="{BLUES[min(4, 1+b//4)]}"/>')
     body += (f'<text x="{bx+22}" y="{200-blocks*13}" font-size="16" font-weight="bold" '
              f'fill="{TXT}" text-anchor="middle">{v}</text>'
@@ -241,7 +253,7 @@ cells = (cells + [top[-1][0]] * 60)[:60] if top else []
 shades = {name: BLUES[4 - i] for i, (name, _) in enumerate(top)}
 for i, name in enumerate(cells):
     cx, cy = 492 + (i % 10) * 19, 74 + (i // 10) * 19
-    body += f'<rect x="{cx}" y="{cy}" width="15" height="15" rx="3" fill="{shades[name]}"/>'
+    body += f'<rect class="pop" style="animation-delay:{i*0.015:.2f}s" x="{cx}" y="{cy}" width="15" height="15" rx="3" fill="{shades[name]}"/>'
 ly = 74
 for name, pct in top:
     body += (f'<rect x="700" y="{ly-10}" width="11" height="11" rx="2" fill="{shades[name]}"/>'
@@ -262,7 +274,8 @@ for d, level, n in days:
     col = (d - start).days // 7
     row = (d.weekday() + 1) % 7
     fill = "#101c30" if level == 0 else BLUES[min(4, level)]
-    body += (f'<rect x="{gx+col*(cell+gap)}" y="{76+row*(cell+gap)}" width="{cell}" '
+    cls = 'pulse' if d == today else 'pop'
+    body += (f'<rect class="{cls}" style="animation-delay:{col*0.02:.2f}s" x="{gx+col*(cell+gap)}" y="{76+row*(cell+gap)}" width="{cell}" '
              f'height="{cell}" rx="2.5" fill="{fill}"/>')
 for i, lab in enumerate(["Mon", "", "Wed", "", "Fri", "", ""]):
     if lab:
@@ -327,17 +340,6 @@ for when, what in journey:
     y += 36
 save("journey.svg", svg(860, y + 8, body))
 
-# ---------- beyond the code ----------
-body = head("beyond-the-code", "~/life")
-lines = ["Catholic faith and apologetics — studying to answer well.",
-         "Wing Chun, self-paced. Discipline of body and mind.",
-         "The lone penguin path: my own road, not the pack's."]
-y = 84
-for ln in lines:
-    body += (f'<rect x="28" y="{y-11}" width="10" height="10" rx="2" fill="{BLUES[2]}"/>'
-             f'<text x="48" y="{y}" font-size="14.5" fill="{MUT}">{escape(ln)}</text>')
-    y += 32
-save("beyond.svg", svg(860, y + 12, body))
 
 # ---------- links + push footer ----------
 for name, label in [("link-website", "Website"), ("link-linkedin", "LinkedIn"),
@@ -350,7 +352,7 @@ for name, label in [("link-website", "Website"), ("link-linkedin", "LinkedIn"),
 body = (f'<text x="28" y="44" font-size="16" fill="{TXT}"><tspan fill="{ACC}">$</tspan> git push origin main</text>'
         f'<text x="28" y="72" font-size="13.5" fill="{DIM}">Writing objects: 100% ({total_contrib}/{total_contrib}), done.</text>')
 for i in range(38):
-    body += f'<rect x="{28+i*15}" y="88" width="11" height="11" rx="2" fill="{BLUES[1 + (i % 4)]}"/>'
+    body += f'<rect class="march" style="animation-delay:{i*0.06:.2f}s" x="{28+i*15}" y="88" width="11" height="11" rx="2" fill="{BLUES[1 + (i % 4)]}"/>'
 body += f'<text x="832" y="98" font-size="13.5" fill="{ACC}" text-anchor="end">Everything up-to-date</text>'
 save("push.svg", svg(860, 122, body))
 
