@@ -1,0 +1,27 @@
+name: Blue Squares profile
+
+on:
+  schedule:
+    - cron: "8 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - run: python3 profile/generate.py
+      - name: Commit refreshed sections
+        run: |
+          git config user.name "Aby Bijo"
+          git config user.email "296896498+AbyBijo@users.noreply.github.com"
+          git add assets/blue
+          git diff --cached --quiet || git commit -m "Blue Squares: daily data refresh"
+          git push
