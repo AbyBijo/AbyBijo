@@ -46,6 +46,10 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/AbyBijo/Wickora"><img src="assets/blue/project-Wickora.svg" width="49%" alt="Wickora — Wikipedia, rebuilt to read"></a>
+</p>
+
+<p align="center">
   <img src="assets/blue/journey.svg" width="100%" alt="Journey — from first commits to shipping public apps">
 </p>
 

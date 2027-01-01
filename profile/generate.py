@@ -323,6 +323,7 @@ PROJECTS = [
     ("Keel", "A calm, offline task manager for anyone who leads more than one team.", "Dart · Flutter"),
     ("Agent-zero", "Training for focus and discipline — chapters, drills, cases and an exam.", "Kotlin · Compose"),
     ("learning-tools", "Browser study tools that keep your work on your device.", "HTML · JavaScript"),
+    ("Wickora", "Wikipedia has the answer. Reading it should not feel like work.", "Dart · Flutter"),
 ]
 body = head("projects", "gh repo list")
 save("projects-title.svg", svg(860, 62, body))
